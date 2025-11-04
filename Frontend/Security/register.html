@@ -41,12 +41,12 @@
       if (!email) return alert("Please enter email");
       try {
         const res = await apiPost("/register/send-otp", { email });
-        alert("✅ OTP sent to your email!");
+        alert("OTP sent to your email!");
         document.getElementById("step1").classList.add("hidden");
         document.getElementById("step2").classList.remove("hidden");
         startOtpCountdown("countdown", 120);
       } catch {
-        alert("❌ Failed to send OTP (email may already exist)");
+        alert("Failed to send OTP (email may already exist)");
       }
     }
 
@@ -57,10 +57,10 @@
       const password = document.getElementById("password").value;
       try {
         await apiPost("/register/verify", { email, otp, username, password });
-        alert("✅ Registered Successfully!");
+        alert("Registered Successfully!");
         window.location.href = "login.html";
       } catch (e) {
-        alert("❌ " + e.message);
+        alert( e.message);
       }
     }
   </script>

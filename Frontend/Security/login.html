@@ -34,10 +34,10 @@
       try {
         const token = await apiPost("/login", { email, password });
         localStorage.setItem("token", token);
-        alert("✅ Login Successful");
+        alert("Login Successful");
         window.location.href = "index.html";
       } catch {
-        alert("❌ Invalid credentials");
+        alert("Invalid credentials");
       }
     }
   </script>

@@ -34,12 +34,12 @@
       const email = document.getElementById("email").value;
       try {
         await apiPost("/forgot/send-otp", { email });
-        alert("✅ OTP sent!");
+        alert("OTP sent!");
         document.getElementById("resetStep1").classList.add("hidden");
         document.getElementById("resetStep2").classList.remove("hidden");
         startOtpCountdown("resetCountdown", 120);
       } catch {
-        alert("❌ Email not found");
+        alert("Email not found");
       }
     }
 
@@ -49,10 +49,10 @@
       const newPassword = document.getElementById("newPassword").value;
       try {
         await apiPost("/forgot/password", { email, otp, newPassword });
-        alert("✅ Password Reset Successfully");
+        alert("Password Reset Successfully");
         window.location.href = "login.html";
       } catch {
-        alert("❌ Failed to reset password");
+        alert("Failed to reset password");
       }
     }
   </script>

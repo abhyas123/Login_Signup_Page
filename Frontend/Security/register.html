@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+  <div class="bg-white shadow-xl rounded-2xl p-8 w-full max-w-md">
+    <h1 class="text-3xl font-bold text-center text-blue-600 mb-6">Create Account</h1>
+
+    <div id="step1">
+      <input id="email" type="email" placeholder="Enter your email" class="border w-full p-2 rounded mb-3">
+      <button onclick="sendRegisterOtp()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 w-full rounded-lg">
+        Send OTP
+      </button>
+    </div>
+
+    <div id="step2" class="hidden">
+      <input id="otp" type="text" placeholder="Enter OTP" class="border w-full p-2 rounded mb-3">
+      <p id="countdown" class="text-sm text-gray-600 mb-2"></p>
+      <input id="username" type="text" placeholder="Enter username" class="border w-full p-2 rounded mb-3">
+      <input id="password" type="password" placeholder="Enter password" class="border w-full p-2 rounded mb-3">
+      <button onclick="verifyAndRegister()" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 w-full rounded-lg">
+        Verify & Register
+      </button>
+    </div>
+
+    <p class="text-center text-gray-600 mt-4">
+      Already have an account?
+      <a href="login.html" class="text-blue-600 hover:underline">Login</a>
+    </p>
+  </div>
+
+  <script src="scripts/auth.js"></script>
+  <script src="scripts/otpTimer.js"></script>
+  <script>
+    async function sendRegisterOtp() {
+      const email = document.getElementById("email").value;
+      if (!email) return alert("Please enter email");
+      try {
+        const res = await apiPost("/register/send-otp", { email });
+        alert("✅ OTP sent to your email!");
+        document.getElementById("step1").classList.add("hidden");
+        document.getElementById("step2").classList.remove("hidden");
+        startOtpCountdown("countdown", 120);
+      } catch {
+        alert("❌ Failed to send OTP (email may already exist)");
+      }
+    }
+
+    async function verifyAndRegister() {
+      const email = document.getElementById("email").value;
+      const otp = document.getElementById("otp").value;
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+      try {
+        await apiPost("/register/verify", { email, otp, username, password });
+        alert("✅ Registered Successfully!");
+        window.location.href = "login.html";
+      } catch (e) {
+        alert("❌ " + e.message);
+      }
+    }
+  </script>
+</body>
+</html>
